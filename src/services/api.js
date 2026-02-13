@@ -1,7 +1,8 @@
 import axios from 'axios';
+import apikey from '../../const.js';
 
 // Etherscan free API key — replace with your own for higher limits
-const ETHERSCAN_KEY = 'YourApiKeyToken';
+const ETHERSCAN_KEY = apikey;
 const ETHERSCAN_BASE = 'https://api.etherscan.io/api';
 const COINGECKO_BASE = 'https://api.coingecko.com/api/v3';
 
