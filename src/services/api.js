@@ -3,7 +3,7 @@ import apikey from '../../const.js';
 
 // Etherscan free API key — replace with your own for higher limits
 const ETHERSCAN_KEY = apikey;
-const ETHERSCAN_BASE = 'https://api.etherscan.io/api';
+const ETHERSCAN_BASE = 'https://api.etherscan.io/v2/api';
 const COINGECKO_BASE = 'https://api.coingecko.com/api/v3';
 
 /**
@@ -12,6 +12,7 @@ const COINGECKO_BASE = 'https://api.coingecko.com/api/v3';
 export async function fetchBalance(address) {
     const res = await axios.get(ETHERSCAN_BASE, {
         params: {
+            chainid: 1,
             module: 'account',
             action: 'balance',
             address,
@@ -31,6 +32,7 @@ export async function fetchBalance(address) {
 export async function fetchTokenTransfers(address) {
     const res = await axios.get(ETHERSCAN_BASE, {
         params: {
+            chainid: 1,
             module: 'account',
             action: 'tokentx',
             address,
@@ -55,6 +57,7 @@ export async function fetchTokenTransfers(address) {
 export async function fetchTransactions(address) {
     const res = await axios.get(ETHERSCAN_BASE, {
         params: {
+            chainid: 1,
             module: 'account',
             action: 'txlist',
             address,
